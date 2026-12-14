@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>A practical checklist before shipping your first LLM feature — Honorato Cyber</title>
+  <meta name="description" content="Seven security questions to answer before your chatbot, copilot or AI agent goes to production.">
+  <link rel="canonical" href="https://honorato-cyber.com.br/insights/owasp-llm-top-10-checklist.html">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="/">honorato<span>@</span>cyber</a>
+      <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#approach">How I work</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/insights/" aria-current="page">Insights</a></li>
+        <li><a href="/cv/">CV</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a class="lang" href="/pt/" hreflang="pt-BR" lang="pt-BR">PT</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section>
+      <article class="container prose">
+        <p class="meta">2026-12-14 · AI Security</p>
+        <h1>A practical checklist before shipping your first LLM feature</h1>
+        <p class="lead">Most LLM security issues are not exotic model attacks. They are ordinary application security problems with a new, very persuasive input channel.</p>
+
+        <h2>1. What can the model see?</h2>
+        <p>Anything in the context window can end up in the answer. If your RAG index mixes documents from different customers or permission levels, assume the model will eventually leak them. Enforce access control <em>before</em> retrieval, not in the prompt.</p>
+
+        <h2>2. What can the model do?</h2>
+        <p>Every tool you expose is an action an attacker can try to trigger. Give tools the least privilege possible, and require human confirmation for anything that sends, deletes, pays or changes permissions.</p>
+
+        <h2>3. Where does untrusted text come from?</h2>
+        <p>Emails, web pages, PDFs and tickets the model reads can contain instructions. That is indirect prompt injection. Treat any retrieved content as untrusted input.</p>
+
+        <h2>4. How is the output used?</h2>
+        <p>If model output is rendered as HTML, run as code or passed to a shell or SQL query, you have the classic injection bugs again. Encode and validate it like any user input.</p>
+
+        <h2>5. Is the system prompt a secret?</h2>
+        <p>It shouldn't be. Assume it will be extracted, and never put credentials or business rules that must be enforced only there.</p>
+
+        <h2>6. Can someone run up your bill?</h2>
+        <p>Rate-limit per user, cap tokens per request, and alert on unusual spend.</p>
+
+        <h2>7. Would you notice an attack?</h2>
+        <p>Log prompts, tool calls and refusals (with privacy in mind) so you can investigate abuse.</p>
+
+        <p>Want a second pair of eyes before launch? <a href="/services/ai-security.html">See the AI security assessment</a>.</p>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Honorato Cyber · Remote, worldwide</span>
+      <span><a href="/.well-known/security.txt">security.txt</a> · <a href="/pt/" hreflang="pt-BR">Português</a></span>
+    </div>
+  </footer>
+</body>
+</html>
