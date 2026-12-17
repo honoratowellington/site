@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>AppSec Control Plane · Honorato Cyber</title>
+  <meta name="description" content="Painel de AppSec para os achados dos seus scanners: inventário, políticas, triagem e auditoria. Seu código não sai da sua CI.">
+  <link rel="canonical" href="https://honorato-cyber.com.br/pt/sast/">
+  <link rel="alternate" hreflang="en" href="https://honorato-cyber.com.br/sast/">
+  <link rel="alternate" hreflang="pt-BR" href="https://honorato-cyber.com.br/pt/sast/">
+  <meta property="og:title" content="AppSec Control Plane · Honorato Cyber">
+  <meta property="og:description" content="Painel de AppSec para os achados dos seus scanners: inventário, políticas, triagem e auditoria. Seu código não sai da sua CI.">
+  <meta property="og:url" content="https://honorato-cyber.com.br/pt/sast/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Principal">
+      <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
+      <ul class="nav-links">
+        <li><a href="/pt/#servicos">Serviços</a></li>
+        <li><a href="/pt/#como-trabalho">Como trabalho</a></li>
+        <li><a href="/pt/sast/" aria-current="page">Plataforma</a></li>
+        <li><a href="/insights/">Artigos</a></li>
+        <li><a href="/cv/">CV</a></li>
+        <li><a class="lang" href="/sast/" hreflang="en" lang="en">EN</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="/pt/#contato">Agendar conversa</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <ul>
+          <li><a href="/pt/#servicos">Serviços</a></li>
+          <li><a href="/pt/#como-trabalho">Como trabalho</a></li>
+          <li><a href="/pt/sast/" aria-current="page">Plataforma</a></li>
+          <li><a href="/insights/">Artigos</a></li>
+          <li><a href="/cv/">CV</a></li>
+          <li><a href="/pt/#contato">Agendar conversa</a></li>
+          <li><a href="/sast/" hreflang="en" lang="en">English</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Plataforma · AppSec Control Plane</p>
+        <h1>Suas vulnerabilidades, <span class="grad-text">sob controle.</span></h1>
+        <p class="lead">Um painel de AppSec que organiza o que os scanners encontram: sistemas, políticas, triagem e auditoria num lugar só. Seu código não sai da sua CI.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:contact@honorato-cyber.com.br?subject=POC%20AppSec%20Control%20Plane">Pedir uma POC gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="/pt/sast/planos.html">Ver planos e preços</a>
+        </div>
+        <p class="signin">Já é cliente? <a href="https://sast.honorato-cyber.com.br">Entrar na plataforma →</a></p>
+      </div>
+    </section>
+    <div class="container">
+      <figure class="shot">
+        <img src="/assets/img/sast/vulnerabilidades.webp" width="1600" height="1021" alt="Tela de Vulnerabilidades da plataforma, com achados de código, segredos, dependências e IaC filtrados por severidade" loading="eager">
+        <figcaption>Tela de Vulnerabilidades com dados de demonstração.</figcaption>
+      </figure>
+    </div>
+    <section>
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Como funciona</p><h2>Os scanners rodam na sua CI. Só o relatório chega até nós.</h2><p>Você não entrega o código-fonte nem dá acesso de leitura ao repositório. A plataforma recebe os resultados e cuida do resto.</p></div>
+        <ol class="steps">
+          <li><strong>Conecte o repositório</strong>Escolha o repositório e gere um token que só serve para enviar resultados.</li>
+          <li><strong>Cole o workflow</strong>Semgrep (código), Gitleaks (segredos) e Trivy (dependências e IaC) rodam na sua CI.</li>
+          <li><strong>Receba os achados</strong>A CI envia só o relatório SARIF. Sem trechos de código, sem valor de segredo.</li>
+          <li><strong>Priorize e trate</strong>Filtre por severidade e sistema, corrija, ou marque falso positivo com motivo.</li>
+          <li><strong>Comprove</strong>O que foi corrigido fecha sozinho na próxima análise, e tudo fica na auditoria.</li>
+        </ol>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Recursos</p><h2>Tudo o que um time de AppSec precisa para sair da planilha</h2></div>
+        <div class="grid grid-3">
+          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div><p class="tag">Análise de código</p><h3>Vulnerabilidades num lugar só</h3><p>Código, segredos, dependências e infraestrutura como código, de scanners open source.</p><ul><li>SAST, segredos, SCA e IaC</li><li>Filtro por severidade, tipo e sistema</li><li>Triagem com nome, data e motivo</li></ul></article>
+          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6"/><rect x="3" y="14" width="18" height="6"/><path d="M7 7h.01M7 17h.01"/></svg></div><p class="tag">Inventário</p><h3>Sistemas e ativos</h3><p>Saiba o que existe, quem é dono e o que é crítico.</p><ul><li>Criticidade e classificação de dados</li><li>Repositórios, APIs e componentes</li><li>Ativos sem dono em destaque</li></ul></article>
+          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><p class="tag">Governança</p><h3>Políticas por sistema</h3><p>Defina o que é aceitável para cada sistema e veja de onde vem cada regra.</p><ul><li>Template recomendado pronto</li><li>Política efetiva e histórico de versões</li><li>Bloqueio de merge <span class="soon">em breve</span></li></ul></article>
+          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg></div><p class="tag">Acesso</p><h3>Equipe e papéis</h3><p>Cada pessoa vê só o que precisa.</p><ul><li>Login com MFA obrigatório</li><li>Administrador, AppSec, Desenvolvedor e Auditor</li><li>Acesso de consultor com prazo e revogação</li></ul></article>
+          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></div><p class="tag">Auditoria</p><h3>Evidências prontas</h3><p>Responda “quem fez o quê e quando” sem montar planilha.</p><ul><li>Convites, papéis e políticas</li><li>Análises recebidas e triagens</li><li>Acessos do consultor</li></ul></article>
+          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><p class="tag">Feito no Brasil</p><h3>Em português, em reais</h3><p>Interface em português e inglês, cobrança em reais.</p><ul><li>Nota fiscal, Pix e boleto</li><li>Sem IOF nem remessa ao exterior</li><li>Suporte direto com especialista</li></ul></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container grid-2">
+        <div><p class="eyebrow">Segurança por padrão</p><h2>Uma ferramenta de segurança precisa ser segura primeiro</h2><p class="lead">Desenhada para guardar o mínimo possível sobre o seu código.</p></div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>O código-fonte nunca sai da sua CI. A plataforma não clona nem executa nada.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Não guardamos trechos de código nem o valor de segredos encontrados.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Token por repositório que só envia resultados: não lê nada.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>MFA obrigatório e dados de cada cliente isolados no banco.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Toda ação administrativa fica registrada na trilha de auditoria.</span></li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <div class="container grid-2">
+        <div><p class="eyebrow">POC gratuita</p><h2>Teste com o seu código, sem compromisso</h2><p class="lead">Duas semanas com todos os recursos liberados e um repositório analisado. Eu acompanho cada etapa.</p></div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Reunião de abertura de 45 minutos e acesso no mesmo dia.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Configuração da CI em cerca de 10 minutos.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Acompanhamento no meio da POC e reunião de encerramento.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Critérios de sucesso combinados antes de começar.</span></li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Transparência</p><h2>O que ainda não faz</h2><p>A plataforma está em evolução. Hoje ela não comenta em pull request, não se conecta direto ao GitHub ou GitLab (a CI envia os resultados) e as políticas ficam em modo monitor. Bloqueio de merge, SSO SAML e relatórios exportáveis estão no roadmap.</p></div>
+      </div>
+    </section>
+    <section id="contato">
+      <div class="container">
+        <div class="cta-box">
+          <div><p class="eyebrow">Comece agora</p><h2>Veja suas vulnerabilidades em um dia.</h2><p class="lead">Me conte sobre o seu time e a sua stack. Respondo em até um dia útil.</p></div>
+          <div class="cta">
+            <a class="btn btn-primary" href="mailto:contact@honorato-cyber.com.br?subject=POC%20AppSec%20Control%20Plane">Pedir uma POC</a>
+            <a class="btn" href="/pt/sast/planos.html">Ver planos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
+        <nav aria-label="Footer">
+          <a href="/pt/#servicos">Serviços</a>
+          <a href="/pt/sast/">Plataforma</a>
+          <a href="/insights/">Artigos</a>
+          <a href="/cv/">CV</a>
+          <a href="mailto:contact@honorato-cyber.com.br">E-mail</a>
+          <a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+        </nav>
+      </div>
+      <p class="footer-note">© 2026 Honorato Cyber · Consultoria remota para Brasil e exterior · <a href="/.well-known/security.txt">security.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>
