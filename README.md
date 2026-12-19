@@ -11,6 +11,8 @@ Plain HTML and CSS in `docs/`, with no build step, no JavaScript and no third-pa
 | `docs/index.html` | Home (EN) |
 | `docs/pt/` | Home (PT-BR) |
 | `docs/services/ai-security.html` | AI & LLM security assessment |
+| `docs/sast/`, `docs/pt/sast/` | AppSec Control Plane product page (EN, PT) |
+| `docs/sast/pricing.html`, `docs/pt/sast/planos.html` | Platform plans and pricing (EN, PT) |
 | `docs/cv/` | Online CV |
 | `docs/insights/` | Blog |
 | `docs/404.html` | Not found page |
@@ -45,3 +47,7 @@ cd docs && python3 -m http.server 8000
 ## Adding a post
 
 Copy `docs/insights/owasp-llm-top-10-checklist.html`, edit it, and link it from `docs/insights/index.html`, the home page and `docs/sitemap.xml`.
+
+## AppSec Control Plane pages
+
+The platform itself runs outside GitHub Pages, at `https://sast.honorato-cyber.com.br` (its own server and database). This site only hosts the product and pricing pages, which link to it. Prices come from `docs/negocio/PLANOS-E-PRECOS.md` in the platform repository: update both together.
