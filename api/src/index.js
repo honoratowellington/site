@@ -48,7 +48,8 @@ export async function tokenMatches(provided, expected) {
 async function isAuthorized(request, env) {
   const header = request.headers.get("authorization") || "";
   const m = /^Bearer ([\x21-\x7e]{1,512})$/.exec(header);
-  return tokenMatches(m ? m[1] : "", env.BOUNTY_STATS_TOKEN);
+  // trim(): a secret piped in from PowerShell can carry a trailing CR/LF.
+  return tokenMatches(m ? m[1] : "", env.BOUNTY_STATS_TOKEN.trim());
 }
 
 // ---------- Body (<= 4 KB, read with a hard cap) ----------
@@ -80,7 +81,7 @@ async function readCapped(request) {
 // ---------- Handlers ----------
 
 async function handlePost(request, env) {
-  if (!env.BOUNTY_STATS_TOKEN || env.BOUNTY_STATS_TOKEN.length < 32) {
+  if (!env.BOUNTY_STATS_TOKEN || env.BOUNTY_STATS_TOKEN.trim().length < 32) {
     return json({ error: "server not configured" }, 503);
   }
   // Brake on unauthenticated guessing, per client IP (optional binding).
