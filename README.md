@@ -2,7 +2,7 @@
 
 Static website for Honorato Cyber: application security, penetration testing and AI security consulting.
 
-Plain HTML and CSS in `docs/`, with no build step, no JavaScript and no third-party requests (fonts are self-hosted). Served by GitHub Pages from `main` → `/docs`, so only the `docs/` folder is published: this README and anything else at the repo root are never served.
+Plain HTML and CSS in `docs/`, with no build step and no third-party requests (fonts are self-hosted). The only JavaScript is the self-hosted Bug Bounty widget on the two home pages. Served by GitHub Pages from `main` → `/docs`, so only the `docs/` folder is published: this README and anything else at the repo root are never served.
 
 ## Structure
 
@@ -17,11 +17,12 @@ Plain HTML and CSS in `docs/`, with no build step, no JavaScript and no third-pa
 | `docs/insights/` | Blog |
 | `docs/404.html` | Not found page |
 | `docs/.well-known/security.txt` | Vulnerability disclosure contact |
+| `api/` | Cloudflare Worker behind the Bug Bounty live widget (deployed separately, see `api/README.md`) |
 
 ## Security posture
 
 - No backend, no admin panel, no login, no forms, no cookies: nothing to brute-force or inject.
-- No JavaScript at all. A strict Content-Security-Policy (meta tag) blocks scripts, frames, external connections and form submissions: `default-src 'none'`, `script-src 'none'`, `base-uri 'none'`, `form-action 'none'`, `upgrade-insecure-requests`.
+- No JavaScript except `assets/js/bounty-widget.js` on the two home pages, which only sets `textContent` and SVG attributes. A strict Content-Security-Policy (meta tag) blocks inline scripts, frames, external connections and form submissions: `default-src 'none'`, `script-src 'none'` (`'self'` on the home pages), `connect-src 'none'` (only the bounty API origin on the home pages), `base-uri 'none'`, `form-action 'none'`, `upgrade-insecure-requests`.
 - No external resources: fonts (Inter, JetBrains Mono, SIL OFL) and icons are local, so no third party sees visitors.
 - External links use `rel="noopener noreferrer"`.
 - `robots.txt` lists no private paths (it would only advertise them), and every unknown path such as `/admin` returns the 404 page.

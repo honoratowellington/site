@@ -1,5 +1,5 @@
 /* honorato-cyber.com.br · Swiss Minimal
-   Self-hosted fonts, no JavaScript, no inline styles: works under a strict CSP. */
+   Self-hosted fonts, no inline styles or scripts (only the bounty widget's own JS file): works under a strict CSP. */
 
 @font-face {
   font-family: "Inter";
@@ -303,4 +303,61 @@ main > section.hero + section.tight { border-top: 0; }
 }
 @media print {
   .site-header, .site-footer, .cta, .cta-box { display: none; }
+}
+
+/* ---------- Bug Bounty live widget ---------- */
+.bb-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; margin-bottom: 2.4rem; }
+.bb-head .section-head { margin-bottom: 0; }
+.bb-status { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; margin: 0; padding: .6rem .9rem; border: 1px solid var(--line); font: 500 .78rem var(--mono); color: var(--text-2); }
+.bb-status i { width: 9px; height: 9px; background: var(--muted); }
+.bb-status b { color: var(--ink); text-transform: uppercase; letter-spacing: .1em; }
+.bounty[data-state="online"] .bb-status i { background: #0a8f3c; animation: pulse 2s infinite; }
+.bounty[data-state="online"] .bb-status b { color: #0a7a33; }
+.bounty[data-state="offline"] .bb-status b { color: var(--red); }
+.bb-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.bb-card { padding: 1.5rem 1.4rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.bb-card p { margin: 0; color: var(--text-2); font-size: .9rem; }
+.bb-card p + p { margin-top: .35rem; }
+.bb-card b { color: var(--ink); font-weight: 700; }
+.bb-card .tag { margin-bottom: .9rem; }
+.bb-num { display: block; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-bottom: .6rem; }
+.bb-ring { display: flex; flex-direction: column; }
+.ring { position: relative; width: min(150px, 100%); margin: 0 auto 1rem; }
+.ring svg { width: 100%; height: auto; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 12; }
+.ring .track { stroke: var(--line-soft); }
+.ring .fill { stroke: var(--red); transition: stroke-dasharray .6s ease; }
+.ring strong { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.2rem; font-weight: 800; letter-spacing: -.05em; }
+.bb-wide { grid-column: span 2; }
+.sev-bar { width: 100%; height: 10px; margin-bottom: 1rem; }
+.sev-track { fill: var(--line-soft); }
+.sev-critical { fill: #7a0400; background: #7a0400; }
+.sev-high { fill: var(--red); background: var(--red); }
+.sev-medium { fill: #ff7a00; background: #ff7a00; }
+.sev-low { fill: #f2c200; background: #f2c200; }
+.sev-info { fill: #a3a3a3; background: #a3a3a3; }
+.sev-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; list-style: none; margin: 0 0 .9rem; padding: 0; font: 500 .74rem var(--mono); color: var(--text-2); }
+.sev-list li { display: flex; flex-direction: column; gap: .15rem; }
+.sev-list li i { width: 10px; height: 10px; }
+.sev-list b { font: 800 1.35rem var(--sans); letter-spacing: -.03em; color: var(--ink); }
+.bb-money { margin-top: .8rem !important; padding-top: .8rem; border-top: 1px solid var(--line-soft); }
+.bb-money b { font-size: 1.15rem; }
+.bb-spark { grid-column: span 2; }
+.bb-spark .tag .meta { margin-left: .4rem; letter-spacing: 0; text-transform: none; }
+.bb-spark svg { width: 100%; height: 72px; margin-bottom: .8rem; overflow: visible; }
+.bb-spark .bar { fill: var(--ink); }
+.bb-spark .line { fill: none; stroke: var(--red); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.bb-legend { font: .72rem var(--mono); color: var(--muted) !important; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.lg-bar, .lg-line { display: inline-block; width: 14px; }
+.lg-bar { height: 10px; background: var(--ink); }
+.lg-line { height: 2px; background: var(--red); margin-left: .6rem; }
+.bounty[data-state="offline"] .bb-grid { opacity: .72; }
+@media (max-width: 960px) {
+  .bb-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .bb-grid { grid-template-columns: 1fr; }
+  .bb-wide, .bb-spark { grid-column: auto; }
+  .sev-list { grid-template-columns: repeat(3, 1fr); row-gap: .8rem; }
+  .bb-card { padding: 1.3rem 1.1rem; }
 }
