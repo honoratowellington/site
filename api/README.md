@@ -57,11 +57,7 @@ echo 'BOUNTY_STATS_TOKEN="<32+ chars>"' > .dev.vars && npx wrangler dev
 TOKEN="<same>" node test/e2e.mjs           # end-to-end against wrangler dev (~3 min, waits for limits)
 ```
 
-### Pointing the widget at your Worker
+### Widget origin
 
-The home pages ship with the placeholder `SUBDOMINIO`. After the first deploy, replace it with
-your workers.dev subdomain (from the URL `wrangler deploy` printed):
-
-```sh
-sed -i 's/honorato-bounty-stats\.SUBDOMINIO\.workers\.dev/honorato-bounty-stats.<subdomain>.workers.dev/g' docs/index.html docs/pt/index.html
-```
+The home pages point at `https://honorato-bounty-stats.magicoton.workers.dev` (in `data-src` of
+`<section id="bounty">` and in `connect-src` of the CSP). Change both if the Worker moves.
