@@ -1,6 +1,6 @@
 # Bug Bounty live stats API (Cloudflare Worker)
 
-Feeds the "Bug Bounty — live" widget on the home pages (`docs/index.html`, `docs/pt/index.html`).
+Feeds the live panel on the bug bounty pages (`docs/bounty/`, `docs/pt/bounty/`).
 GitHub Pages can't run a backend, so this folder is deployed separately to Cloudflare Workers
 at `https://honorato-bounty-stats.<subdomain>.workers.dev`. It is not part of the Pages site.
 
@@ -59,5 +59,5 @@ TOKEN="<same>" node test/e2e.mjs           # end-to-end against wrangler dev (~3
 
 ### Widget origin
 
-The home pages point at `https://honorato-bounty-stats.magicoton.workers.dev` (in `data-src` of
+The bounty pages point at `https://honorato-bounty-stats.magicoton.workers.dev` (in `data-src` of
 `<section id="bounty">` and in `connect-src` of the CSP). Change both if the Worker moves.

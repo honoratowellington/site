@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://honorato-bounty-stats.magicoton.workers.dev; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
@@ -19,7 +19,6 @@
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
-  <script src="/assets/js/bounty-widget.js" defer></script>
   </head>
 <body>
   <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -30,6 +29,7 @@
         <li><a href="/pt/#servicos">Serviços</a></li>
         <li><a href="/pt/#como-trabalho">Como trabalho</a></li>
         <li><a href="/pt/sast/">Plataforma</a></li>
+        <li><a href="/pt/bounty/">Bug Bounty</a></li>
         <li><a href="/insights/">Artigos</a></li>
         <li><a href="/cv/">CV</a></li>
         <li><a class="lang" href="/" hreflang="en" lang="en">EN</a></li>
@@ -41,6 +41,7 @@
         <li><a href="/pt/#servicos">Serviços</a></li>
         <li><a href="/pt/#como-trabalho">Como trabalho</a></li>
         <li><a href="/pt/sast/">Plataforma</a></li>
+        <li><a href="/pt/bounty/">Bug Bounty</a></li>
         <li><a href="/insights/">Artigos</a></li>
         <li><a href="/cv/">CV</a></li>
           <li><a href="/pt/#contato">Agendar conversa</a></li>
@@ -89,58 +90,6 @@
         <div><strong class="grad-text">2×</strong><span>prêmios em campeonatos de CTF</span></div>
       </div>
     </div>
-    <section id="bounty" class="bounty" data-state="offline" data-src="https://honorato-bounty-stats.magicoton.workers.dev/api/bounty-stats/public" data-online-label="Online" data-offline-label="Offline" aria-labelledby="bounty-title">
-      <div class="container">
-        <div class="bb-head">
-          <div class="section-head">
-            <p class="eyebrow">Bug Bounty</p>
-            <h2 id="bounty-title">Bug Bounty — ao vivo</h2>
-            <p>O que meu pipeline de recon e varredura está fazendo agora, enviado do meu laboratório a cada poucos minutos.</p>
-          </div>
-          <p class="bb-status" role="status" aria-live="polite"><i></i><b data-bb="status">Offline</b><span>atualizado <span data-bb="updated">—</span></span><span><span data-bb="services">—</span> serviços no ar</span></p>
-        </div>
-        <div class="bb-grid">
-          <article class="bb-card bb-ring">
-            <p class="tag">Cobertura 24h</p>
-            <div class="ring">
-              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="fill" data-bb="ring" cx="60" cy="60" r="52" stroke-dasharray="0 327"/></svg>
-              <strong data-bb="coverage">—</strong>
-            </div>
-            <p><b data-bb="covered">—</b> de <b data-bb="enabled">—</b> programas ativos varridos nas últimas 24 h</p>
-          </article>
-          <article class="bb-card">
-            <p class="tag">Programas ativos</p>
-            <strong class="bb-num" data-bb="enabled">—</strong>
-            <p>ativos de <b data-bb="total">—</b> no total</p>
-          </article>
-          <article class="bb-card">
-            <p class="tag">Varreduras 24h</p>
-            <strong class="bb-num" data-bb="runs">—</strong>
-            <p><b data-bb="failed">—</b> com falha · <b data-bb="hours">—</b> h de processamento</p>
-          </article>
-          <article class="bb-card">
-            <p class="tag">Reports aceitos</p>
-            <strong class="bb-num" data-bb="accepted">—</strong>
-            <p>de <b data-bb="submitted">—</b> enviados · <b data-bb="duplicate">—</b> duplicados</p>
-            <p class="bb-money"><b data-bb="bounty">—</b> recebidos em bounties</p>
-          </article>
-          <article class="bb-card bb-wide">
-            <p class="tag">Achados por severidade</p>
-            <svg class="sev-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="sev-track" width="100" height="8"/><g data-bb="sev-bar"></g></svg>
-            <ul class="sev-list"><li><i class="sev-critical"></i>Crítico<b data-bb="critical">—</b></li><li><i class="sev-high"></i>Alto<b data-bb="high">—</b></li><li><i class="sev-medium"></i>Médio<b data-bb="medium">—</b></li><li><i class="sev-low"></i>Baixo<b data-bb="low">—</b></li><li><i class="sev-info"></i>Info<b data-bb="info">—</b></li></ul>
-            <p><b data-bb="triage">—</b> em triagem</p>
-          </article>
-          <article class="bb-card bb-spark">
-            <p class="tag">Últimos 14 dias <span class="meta" data-bb="h-range"></span></p>
-            <svg viewBox="0 0 280 64" preserveAspectRatio="none" aria-hidden="true"><g data-bb="spark"></g></svg>
-            <p><b data-bb="h-runs">—</b> varreduras · <b data-bb="h-findings">—</b> achados · <b data-bb="h-assets">—</b> novos ativos</p>
-            <p class="bb-legend"><span class="lg-bar"></span>Barras: varreduras por dia <span class="lg-line"></span>Linha: achados por dia</p>
-          </article>
-        </div>
-        <p class="fine">Somente números agregados. Nenhum alvo, nome de programa ou detalhe de vulnerabilidade é publicado.</p>
-      </div>
-    </section>
-
     <section id="servicos">
       <div class="container">
         <div class="section-head"><p class="eyebrow">Serviços</p><h2>Três formas de deixar seu produto mais difícil de quebrar</h2></div>
@@ -193,6 +142,7 @@
         <nav aria-label="Footer">
           <a href="/pt/#servicos">Serviços</a>
           <a href="/pt/sast/">Plataforma</a>
+          <a href="/pt/bounty/">Bug Bounty</a>
           <a href="/insights/">Artigos</a>
           <a href="/cv/">CV</a>
           <a href="mailto:contact@honorato-cyber.com.br">E-mail</a>

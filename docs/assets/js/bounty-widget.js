@@ -14,6 +14,7 @@
   var rtf = window.Intl && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat(lang, { numeric: "auto" }) : null;
   var SVG = "http://www.w3.org/2000/svg";
   var SEV = ["critical", "high", "medium", "low", "info"];
+  var HL = (root.getAttribute("data-hist-labels") || "runs|findings|new assets").split("|");
 
   function el(key) { return root.querySelector('[data-bb="' + key + '"]'); }
   function set(key, text) {
@@ -85,7 +86,7 @@
       r.setAttribute("height", h.toFixed(1));
       r.setAttribute("class", "bar");
       var t = document.createElementNS(SVG, "title");
-      t.textContent = d.d + " · " + nf.format(int(d.runs)) + " runs · " + nf.format(int(d.findings)) + " findings · " + nf.format(int(d.new_assets)) + " new assets";
+      t.textContent = d.d + " · " + nf.format(int(d.runs)) + " " + HL[0] + " · " + nf.format(int(d.findings)) + " " + HL[1] + " · " + nf.format(int(d.new_assets)) + " " + HL[2];
       r.appendChild(t);
       g.appendChild(r);
       pts.push((x + bw / 2).toFixed(1) + "," + (H - 2 - (int(d.findings) / maxF) * (H - 10)).toFixed(1));
@@ -103,10 +104,38 @@
     if (days.length) set("h-range", days[0].d + " → " + days[days.length - 1].d);
   }
 
+  function progress(pct) {
+    var r = el("prog-bar");
+    if (r) r.setAttribute("width", (pct * 100).toFixed(1));
+  }
+
+  // One square per program: scanned in 24 h, enabled but waiting, disabled.
+  // Counts only, so no program is identified. Capped at 400 squares.
+  function squares(total, enabled, covered) {
+    var box = el("map");
+    if (!box) return;
+    var n = Math.min(total, 400);
+    var on = Math.min(covered, n), wait = Math.min(Math.max(enabled - covered, 0), n - on);
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < n; i++) {
+      var q = document.createElement("i");
+      q.className = i < on ? "on" : i < on + wait ? "wait" : "off";
+      frag.appendChild(q);
+    }
+    box.appendChild(frag);
+    set("m-on", nf.format(covered));
+    set("m-wait", nf.format(Math.max(enabled - covered, 0)));
+    set("m-off", nf.format(Math.max(total - enabled, 0)));
+  }
+
   function render(d) {
     var p = d.programs || {}, r = d.runs || {}, f = d.findings || {}, rep = d.reports || {}, h = d.health || {};
     var pct = int(p.enabled) ? Math.min(1, int(p.covered_24h) / int(p.enabled)) : 0;
     ring(pct);
+    progress(int(p.total) ? Math.min(1, int(p.enabled) / int(p.total)) : 0);
+    squares(int(p.total), int(p.enabled), int(p.covered_24h));
+    set("done", nf.format(Math.max(int(r.last_24h) - int(r.failed_24h), 0)));
     set("coverage", Math.round(pct * 100) + "%");
     set("covered", nf.format(int(p.covered_24h)));
     set("enabled", nf.format(int(p.enabled)));
