@@ -1,0 +1,29 @@
+name = "honorato-bounty-stats"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Served at https://honorato-bounty-stats.<account-subdomain>.workers.dev
+# (DNS for honorato-cyber.com.br stays at Registro.br).
+workers_dev = true
+preview_urls = false
+
+[vars]
+# The site that may read the public endpoint from the browser (CORS).
+ALLOWED_ORIGIN = "https://honorato-cyber.com.br"
+
+[[durable_objects.bindings]]
+name = "BOUNTY_STORE"
+class_name = "BountyStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BountyStore"]
+
+# Per-IP brake on requests without a valid token (10 per minute).
+[[ratelimits]]
+name = "AUTH_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+[observability]
+enabled = true
