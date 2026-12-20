@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://honorato-bounty-stats.magicoton.workers.dev; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>Bug Bounty research · Honorato Cyber</title>
+  <meta name="description" content="My bug bounty work: an automated recon and scanning lab, manual validation and responsible disclosure, with live aggregated stats.">
+  <link rel="canonical" href="https://honorato-cyber.com.br/bounty/">
+  <link rel="alternate" hreflang="en" href="https://honorato-cyber.com.br/bounty/">
+  <link rel="alternate" hreflang="pt-BR" href="https://honorato-cyber.com.br/pt/bounty/">
+  <meta property="og:title" content="Bug Bounty research · Honorato Cyber">
+  <meta property="og:description" content="My bug bounty work: an automated recon and scanning lab, manual validation and responsible disclosure, with live aggregated stats.">
+  <meta property="og:url" content="https://honorato-cyber.com.br/bounty/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/bounty.css">
+  <script src="/assets/js/bounty-widget.js" defer></script>
+  </head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
+      <ul class="nav-links">
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#approach">How I work</a></li>
+        <li><a href="/sast/">Platform</a></li>
+        <li><a href="/bounty/" aria-current="page">Bug Bounty</a></li>
+        <li><a href="/insights/">Insights</a></li>
+        <li><a href="/cv/">CV</a></li>
+        <li><a class="lang" href="/pt/bounty/" hreflang="pt-BR" lang="pt-BR">PT</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="/#contact">Book a call</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#approach">How I work</a></li>
+        <li><a href="/sast/">Platform</a></li>
+        <li><a href="/bounty/">Bug Bounty</a></li>
+        <li><a href="/insights/">Insights</a></li>
+        <li><a href="/cv/">CV</a></li>
+          <li><a href="/#contact">Book a call</a></li>
+          <li><a href="/pt/bounty/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Bug Bounty</p>
+        <h1>Bug bounty <span class="grad-text">research lab.</span></h1>
+        <p class="lead">Besides client work, I hunt for vulnerabilities in public bug bounty programs. A pipeline running in my own lab maps attack surface and scans it around the clock, and every lead is validated by hand before it becomes a report.</p>
+        <div class="cta"><a class="btn btn-primary" href="#live">See the live numbers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="/#contact">Work with me</a></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>Automation finds leads. People confirm them.</h2>
+          <p>The same skills I bring to pentests and AppSec engagements, kept sharp against real, constantly changing targets.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></div>
+            <p class="tag">01 · Recon</p>
+            <h3>Continuous asset discovery</h3>
+            <p>Subdomains, hosts, endpoints and technologies are re-mapped every day, so new assets are seen as soon as they go live.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+            <p class="tag">02 · Scanning</p>
+            <h3>Scheduled, in-scope checks</h3>
+            <p>Templates and custom checks run against each program's scope, within its rate limits, and feed a triage queue.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <p class="tag">03 · Validation</p>
+            <h3>Manual triage and reporting</h3>
+            <p>Every finding is reproduced by hand, rated for real impact and reported through the program with a clear proof of concept.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="bounty" class="console" data-state="offline" data-hist-labels="scans|findings|new assets" data-src="https://honorato-bounty-stats.magicoton.workers.dev/api/bounty-stats/public" data-online-label="Online" data-offline-label="Offline" aria-labelledby="bounty-title">
+      <div class="container" id="live">
+        <div class="cx-head">
+          <div>
+            <p class="cx-eyebrow">Live from the lab</p>
+            <h2 id="bounty-title">Operations</h2>
+            <p class="cx-sub"><b data-bb="covered">—</b> of <b data-bb="enabled">—</b> enabled programs scanned in the last 24 h · <b data-bb="hours">—</b> h of compute</p>
+          </div>
+          <ul class="cx-chips" role="status" aria-live="polite">
+            <li class="chip-state"><i></i><b data-bb="status">Offline</b><span>updated <span data-bb="updated">—</span></span></li>
+            <li><i class="ok"></i><b>Services</b><span data-bb="services">—</span></li>
+          </ul>
+        </div>
+
+        <div class="cx-kpis">
+          <article class="cx-card">
+            <p class="cx-label">Enabled programs</p>
+            <p class="cx-big"><span data-bb="enabled">—</span><small>/ <span data-bb="total">—</span></small></p>
+            <p class="cx-meta"><span data-bb="covered">—</span> covered in 24 h</p>
+            <svg class="cx-progress" viewBox="0 0 100 4" preserveAspectRatio="none" width="100%" height="4" aria-hidden="true"><rect class="track" width="100" height="4" rx="2"/><rect class="fill" data-bb="prog-bar" width="0" height="4" rx="2"/></svg>
+          </article>
+          <article class="cx-card">
+            <p class="cx-label">Scans 24h</p>
+            <p class="cx-big" data-bb="runs">—</p>
+            <p class="cx-tags"><span class="tag-ok"><b data-bb="done">—</b> done</span><span class="tag-bad"><b data-bb="failed">—</b> failed</span></p>
+          </article>
+          <article class="cx-card">
+            <p class="cx-label">Triage queue</p>
+            <p class="cx-big" data-bb="triage">—</p>
+            <p class="cx-meta">findings waiting for review</p>
+          </article>
+          <article class="cx-card">
+            <p class="cx-label">Accepted reports</p>
+            <p class="cx-big" data-bb="accepted">—</p>
+            <p class="cx-meta">of <span data-bb="submitted">—</span> submitted · <span data-bb="duplicate">—</span> duplicates</p>
+          </article>
+          <article class="cx-card">
+            <p class="cx-label">Bounties earned</p>
+            <p class="cx-big cx-accent" data-bb="bounty">—</p>
+            <p class="cx-meta">total paid by programs</p>
+          </article>
+        </div>
+
+        <div class="cx-row">
+          <article class="cx-card cx-map">
+            <div class="cx-card-head"><p class="cx-title">Coverage map</p><p class="cx-note">one square per program · no names published</p></div>
+            <div class="cx-squares" data-bb="map" aria-hidden="true"></div>
+            <ul class="cx-legend">
+              <li><i class="sq sq-on"></i>scanned in 24 h <b data-bb="m-on">—</b></li>
+              <li><i class="sq sq-wait"></i>enabled, waiting <b data-bb="m-wait">—</b></li>
+              <li><i class="sq sq-off"></i>disabled <b data-bb="m-off">—</b></li>
+            </ul>
+          </article>
+          <article class="cx-card cx-rot">
+            <p class="cx-title">Rotation (24 h)</p>
+            <div class="cx-rot-body">
+              <div class="cx-ring">
+                <svg viewBox="0 0 120 120" width="132" height="132" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="fill" data-bb="ring" cx="60" cy="60" r="52" stroke-dasharray="0 327"/></svg>
+                <p><strong data-bb="coverage">—</strong><span>coverage</span></p>
+              </div>
+              <dl class="cx-dl">
+                <dt>Programs scanned</dt><dd><span data-bb="covered">—</span> / <span data-bb="enabled">—</span></dd>
+                <dt>Scans failed</dt><dd><span data-bb="failed">—</span> / <span data-bb="runs">—</span></dd>
+                <dt>Compute used</dt><dd><span data-bb="hours">—</span> h</dd>
+                <dt>Services up</dt><dd data-bb="services">—</dd>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <div class="cx-row">
+          <article class="cx-card cx-sev">
+            <p class="cx-title">Findings by severity</p>
+            <svg class="cx-sevbar" viewBox="0 0 100 8" preserveAspectRatio="none" width="100%" height="8" aria-hidden="true"><rect class="track" width="100" height="8" rx="2"/><g data-bb="sev-bar"></g></svg>
+            <ul class="cx-sevlist"><li><i class="sw sev-critical"></i><span>Critical</span><b data-bb="critical">—</b></li><li><i class="sw sev-high"></i><span>High</span><b data-bb="high">—</b></li><li><i class="sw sev-medium"></i><span>Medium</span><b data-bb="medium">—</b></li><li><i class="sw sev-low"></i><span>Low</span><b data-bb="low">—</b></li><li><i class="sw sev-info"></i><span>Info</span><b data-bb="info">—</b></li></ul>
+          </article>
+          <article class="cx-card cx-hist">
+            <div class="cx-card-head"><p class="cx-title">Last 14 days</p><p class="cx-note" data-bb="h-range"></p></div>
+            <svg class="cx-spark" viewBox="0 0 280 64" preserveAspectRatio="none" width="100%" height="88" aria-hidden="true"><g data-bb="spark"></g></svg>
+            <p class="cx-meta"><b data-bb="h-runs">—</b> scans · <b data-bb="h-findings">—</b> findings · <b data-bb="h-assets">—</b> new assets</p>
+            <ul class="cx-legend"><li><i class="sq sq-bar"></i>scans per day</li><li><i class="ln"></i>findings per day</li></ul>
+          </article>
+        </div>
+        <p class="cx-foot">Aggregated numbers only, sent from my lab every few minutes. No targets, program names or vulnerability details are published.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <div>
+          <p class="eyebrow">Rules of engagement</p>
+          <h2>Ethical by design</h2>
+          <p class="lead">Bug bounty only works when hunters respect the program. These rules are built into the pipeline.</p>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Only programs I am enrolled in, and only assets in their published scope</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Program rate limits and testing restrictions respected</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No destructive testing and no access to real user data beyond what proves the issue</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Findings disclosed only through the program, never published before the fix</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>This page shows aggregated numbers only: no targets, program names or vulnerability details</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
+        <nav aria-label="Footer">
+          <a href="/#services">Services</a>
+          <a href="/sast/">Platform</a>
+          <a href="/bounty/">Bug Bounty</a>
+          <a href="/insights/">Insights</a>
+          <a href="/cv/">CV</a>
+          <a href="mailto:contact@honorato-cyber.com.br">Email</a>
+          <a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+          <a href="/pt/bounty/">Português</a>
+        </nav>
+      </div>
+      <p class="footer-note">© 2026 Honorato Cyber · Remote security consulting, worldwide · <a href="/.well-known/security.txt">security.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>

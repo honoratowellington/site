@@ -2,7 +2,7 @@
 
 Static website for Honorato Cyber: application security, penetration testing and AI security consulting.
 
-Plain HTML and CSS in `docs/`, with no build step and no third-party requests (fonts are self-hosted). The only JavaScript is the self-hosted Bug Bounty widget on the two home pages. Served by GitHub Pages from `main` → `/docs`, so only the `docs/` folder is published: this README and anything else at the repo root are never served.
+Plain HTML and CSS in `docs/`, with no build step and no third-party requests (fonts are self-hosted). The only JavaScript is the self-hosted Bug Bounty live panel on `/bounty/` and `/pt/bounty/`. Served by GitHub Pages from `main` → `/docs`, so only the `docs/` folder is published: this README and anything else at the repo root are never served.
 
 ## Structure
 
@@ -13,6 +13,7 @@ Plain HTML and CSS in `docs/`, with no build step and no third-party requests (f
 | `docs/services/ai-security.html` | AI & LLM security assessment |
 | `docs/sast/`, `docs/pt/sast/` | AppSec Control Plane product page (EN, PT) |
 | `docs/sast/pricing.html`, `docs/pt/sast/planos.html` | Platform plans and pricing (EN, PT) |
+| `docs/bounty/`, `docs/pt/bounty/` | Bug bounty research page with the live panel (EN, PT) |
 | `docs/cv/` | Online CV |
 | `docs/insights/` | Blog |
 | `docs/404.html` | Not found page |
@@ -22,7 +23,7 @@ Plain HTML and CSS in `docs/`, with no build step and no third-party requests (f
 ## Security posture
 
 - No backend, no admin panel, no login, no forms, no cookies: nothing to brute-force or inject.
-- No JavaScript except `assets/js/bounty-widget.js` on the two home pages, which only sets `textContent` and SVG attributes. A strict Content-Security-Policy (meta tag) blocks inline scripts, frames, external connections and form submissions: `default-src 'none'`, `script-src 'none'` (`'self'` on the home pages), `connect-src 'none'` (only the bounty API origin on the home pages), `base-uri 'none'`, `form-action 'none'`, `upgrade-insecure-requests`.
+- No JavaScript except `assets/js/bounty-widget.js` on the two `/bounty/` pages, which only sets `textContent` and SVG attributes. A strict Content-Security-Policy (meta tag) blocks inline scripts, frames, external connections and form submissions: `default-src 'none'`, `script-src 'none'` (`'self'` on the bounty pages), `connect-src 'none'` (only the bounty API origin on the bounty pages), `base-uri 'none'`, `form-action 'none'`, `upgrade-insecure-requests`.
 - No external resources: fonts (Inter, JetBrains Mono, SIL OFL) and icons are local, so no third party sees visitors.
 - External links use `rel="noopener noreferrer"`.
 - `robots.txt` lists no private paths (it would only advertise them), and every unknown path such as `/admin` returns the 404 page.
