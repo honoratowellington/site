@@ -320,6 +320,9 @@ main > section.hero + section.tight { border-top: 0; }
   .nav-menu li a:hover { background: var(--ink); color: var(--on-ink); }
 }
 @media (max-width: 560px) {
+  /* Sized so the longest title word, "vulnerabilidades,", fits the container. */
+  h1 { font-size: min(2.9rem, (100vw - 3rem) * .129); }
+  .cta-box h2 { font-size: min(2rem, (100vw - 8rem) * .128); }
   .post-link { grid-template-columns: 1fr; gap: .6rem; }
   .post-link .arrow { display: none; }
   .terminal pre { font-size: .72rem; }
