@@ -10,13 +10,13 @@ Plain HTML and CSS in `docs/`, with no build step and no third-party requests (f
 | --- | --- |
 | `docs/index.html` | Home (EN) |
 | `docs/pt/` | Home (PT-BR) |
-| `docs/services/ai-security.html` | AI & LLM security assessment |
+| `docs/services/ai-security.html`, `docs/pt/servicos/seguranca-ia.html` | AI & LLM security assessment (EN, PT) |
 | `docs/sast/`, `docs/pt/sast/` | AppSec Control Plane product page (EN, PT) |
 | `docs/sast/pricing.html`, `docs/pt/sast/planos.html` | Platform plans and pricing (EN, PT) |
 | `docs/bounty/`, `docs/pt/bounty/` | Bug bounty research page with the live panel (EN, PT) |
-| `docs/cv/` | Online CV |
-| `docs/insights/` | Blog |
-| `docs/404.html` | Not found page |
+| `docs/cv/`, `docs/pt/cv/` | Online CV (EN, PT) |
+| `docs/insights/`, `docs/pt/artigos/` | Blog (EN, PT) |
+| `docs/404.html` | Not found page, in both languages (GitHub Pages serves a single one) |
 | `docs/.well-known/security.txt` | Vulnerability disclosure contact |
 | `api/` | Cloudflare Worker behind the Bug Bounty live widget (deployed separately, see `api/README.md`) |
 
@@ -48,7 +48,7 @@ cd docs && python3 -m http.server 8000
 
 ## Adding a post
 
-Copy `docs/insights/owasp-llm-top-10-checklist.html`, edit it, and link it from `docs/insights/index.html`, the home page and `docs/sitemap.xml`.
+Copy `docs/insights/owasp-llm-top-10-checklist.html`, edit it, and link it from `docs/insights/index.html`, the home page and `docs/sitemap.xml`. Do the same for the Portuguese version in `docs/pt/artigos/`, and point each page's `hreflang` and language links at the other.
 
 ## AppSec Control Plane pages
 

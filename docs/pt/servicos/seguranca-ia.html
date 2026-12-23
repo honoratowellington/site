@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+  <title>Avaliação de segurança de IA e LLM · Honorato Cyber</title>
+  <meta name="description" content="Red team e avaliação de segurança para aplicações com LLM, pipelines de RAG e agentes de IA, com base no OWASP Top 10 para LLM.">
+  <link rel="canonical" href="https://honorato-cyber.com.br/pt/servicos/seguranca-ia.html">
+  <link rel="alternate" hreflang="en" href="https://honorato-cyber.com.br/services/ai-security.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://honorato-cyber.com.br/pt/servicos/seguranca-ia.html">
+  <meta property="og:title" content="Avaliação de segurança de IA e LLM · Honorato Cyber">
+  <meta property="og:description" content="Red team e avaliação de segurança para aplicações com LLM, pipelines de RAG e agentes de IA, com base no OWASP Top 10 para LLM.">
+  <meta property="og:url" content="https://honorato-cyber.com.br/pt/servicos/seguranca-ia.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  </head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Principal">
+      <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
+      <ul class="nav-links">
+        <li><a href="/pt/#servicos">Serviços</a></li>
+        <li><a href="/pt/#como-trabalho">Como trabalho</a></li>
+        <li><a href="/pt/sast/">Plataforma</a></li>
+        <li><a href="/pt/bounty/">Bug Bounty</a></li>
+        <li><a href="/pt/artigos/">Artigos</a></li>
+        <li><a href="/pt/cv/">CV</a></li>
+        <li><a class="lang" href="/services/ai-security.html" hreflang="en" lang="en">EN</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="/pt/#contato">Agendar conversa</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <ul>
+        <li><a href="/pt/#servicos">Serviços</a></li>
+        <li><a href="/pt/#como-trabalho">Como trabalho</a></li>
+        <li><a href="/pt/sast/">Plataforma</a></li>
+        <li><a href="/pt/bounty/">Bug Bounty</a></li>
+        <li><a href="/pt/artigos/">Artigos</a></li>
+        <li><a href="/pt/cv/">CV</a></li>
+          <li><a href="/pt/#contato">Agendar conversa</a></li>
+          <li><a href="/services/ai-security.html" hreflang="en" lang="en">English</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Serviço · Segurança de IA</p>
+        <h1>Avaliação de segurança de IA e LLM</h1>
+        <p class="lead">Seu chatbot, copiloto ou agente de IA pode ser convencido a vazar dados, acionar a ferramenta errada ou ignorar as próprias regras. Eu testo como um atacante faria e mostro como corrigir.</p>
+        <div class="cta"><a class="btn btn-primary" href="/pt/#contato">Agendar conversa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </section>
+    <section>
+      <div class="container grid">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></div>
+          <p class="tag">Escopo</p>
+          <h3>O que eu testo</h3>
+          <ul>
+            <li>Prompt injection direta e indireta</li>
+            <li>Jailbreaks e extração do system prompt</li>
+            <li>Exposição de dados sensíveis via RAG e memória</li>
+            <li>Autonomia excessiva: abuso de ferramentas, plugins e MCP</li>
+            <li>Tratamento inseguro da saída (XSS, SSRF, execução de código)</li>
+            <li>Controle de acesso ao modelo e à API, limite de requisições e abuso de custo</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+          <p class="tag">Metodologia</p>
+          <h3>Como é feito</h3>
+          <ul>
+            <li>OWASP Top 10 para aplicações com LLM</li>
+            <li>Técnicas adversárias do MITRE ATLAS</li>
+            <li>Testes adversariais manuais e sondagem automatizada</li>
+            <li>Pentest clássico de web e API da aplicação ao redor</li>
+            <li>Revisão de arquitetura e guardrails</li>
+          </ul>
+        </article>
+        <article class="card card-featured">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <p class="tag">Entregas</p>
+          <h3>O que você recebe</h3>
+          <ul>
+            <li>Resumo executivo para a diretoria e clientes</li>
+            <li>Achados com prompts reproduzíveis e impacto</li>
+            <li>Correções priorizadas e recomendações de guardrails</li>
+            <li>Reunião de apresentação e reteste gratuito</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <section>
+      <div class="container prose">
+        <p class="eyebrow">Perguntas</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Você precisa de acesso aos pesos do nosso modelo?</h3>
+        <p>Não. A maioria das avaliações é black-box ou grey-box, contra a sua aplicação e as suas APIs. Ter acesso a prompts, diagramas de arquitetura e código-fonte deixa o teste mais profundo e mais rápido.</p>
+        <h3>Usamos OpenAI, Anthropic ou um modelo aberto. Faz diferença?</h3>
+        <p>Os riscos estão principalmente em como a sua aplicação usa o modelo: prompts, fontes de dados e ferramentas. Eu testo essa integração com qualquer provedor.</p>
+        <h3>Quanto tempo leva?</h3>
+        <p>A avaliação típica de uma aplicação leva de 5 a 10 dias úteis, conforme o número de funcionalidades, ferramentas e perfis de usuário.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
+        <nav aria-label="Footer">
+          <a href="/pt/#servicos">Serviços</a>
+          <a href="/pt/sast/">Plataforma</a>
+          <a href="/pt/bounty/">Bug Bounty</a>
+          <a href="/pt/artigos/">Artigos</a>
+          <a href="/pt/cv/">CV</a>
+          <a href="mailto:contact@honorato-cyber.com.br">E-mail</a>
+          <a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+          <a href="/services/ai-security.html">English</a>
+        </nav>
+      </div>
+      <p class="footer-note">© 2026 Honorato Cyber · Consultoria remota para Brasil e exterior · <a href="/.well-known/security.txt">security.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>
