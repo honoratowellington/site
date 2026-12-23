@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+  <title>Um checklist prático antes de lançar seu primeiro recurso com LLM · Honorato Cyber</title>
+  <meta name="description" content="Sete perguntas de segurança para responder antes de colocar seu chatbot, copiloto ou agente de IA em produção.">
+  <link rel="canonical" href="https://honorato-cyber.com.br/pt/artigos/checklist-llm.html">
+  <link rel="alternate" hreflang="en" href="https://honorato-cyber.com.br/insights/owasp-llm-top-10-checklist.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://honorato-cyber.com.br/pt/artigos/checklist-llm.html">
+  <meta property="og:title" content="Um checklist prático antes de lançar seu primeiro recurso com LLM · Honorato Cyber">
+  <meta property="og:description" content="Sete perguntas de segurança para responder antes de colocar seu chatbot, copiloto ou agente de IA em produção.">
+  <meta property="og:url" content="https://honorato-cyber.com.br/pt/artigos/checklist-llm.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  </head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Principal">
+      <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
+      <ul class="nav-links">
+        <li><a href="/pt/#servicos">Serviços</a></li>
+        <li><a href="/pt/#como-trabalho">Como trabalho</a></li>
+        <li><a href="/pt/sast/">Plataforma</a></li>
+        <li><a href="/pt/bounty/">Bug Bounty</a></li>
+        <li><a href="/pt/artigos/" aria-current="page">Artigos</a></li>
+        <li><a href="/pt/cv/">CV</a></li>
+        <li><a class="lang" href="/insights/owasp-llm-top-10-checklist.html" hreflang="en" lang="en">EN</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="/pt/#contato">Agendar conversa</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <ul>
+        <li><a href="/pt/#servicos">Serviços</a></li>
+        <li><a href="/pt/#como-trabalho">Como trabalho</a></li>
+        <li><a href="/pt/sast/">Plataforma</a></li>
+        <li><a href="/pt/bounty/">Bug Bounty</a></li>
+        <li><a href="/pt/artigos/" aria-current="page">Artigos</a></li>
+        <li><a href="/pt/cv/">CV</a></li>
+          <li><a href="/pt/#contato">Agendar conversa</a></li>
+          <li><a href="/insights/owasp-llm-top-10-checklist.html" hreflang="en" lang="en">English</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <article class="container prose">
+        <p class="meta">14/12/2026 · Segurança de IA</p>
+        <h1>Um checklist prático antes de lançar seu primeiro recurso com LLM</h1>
+        <p class="lead">A maioria dos problemas de segurança em LLM não vem de ataques exóticos ao modelo. São problemas comuns de segurança de aplicações, com um canal de entrada novo e muito persuasivo.</p>
+
+        <h2>1. O que o modelo consegue ver?</h2>
+        <p>Tudo o que está na janela de contexto pode acabar na resposta. Se o seu índice de RAG mistura documentos de clientes ou níveis de permissão diferentes, parta do princípio de que o modelo vai vazá-los em algum momento. Aplique o controle de acesso <em>antes</em> da busca, não no prompt.</p>
+
+        <h2>2. O que o modelo consegue fazer?</h2>
+        <p>Cada ferramenta exposta é uma ação que um atacante pode tentar disparar. Dê às ferramentas o menor privilégio possível e exija confirmação humana para tudo que envia, apaga, paga ou altera permissões.</p>
+
+        <h2>3. De onde vem o texto não confiável?</h2>
+        <p>E-mails, páginas web, PDFs e chamados que o modelo lê podem conter instruções. Isso é prompt injection indireta. Trate todo conteúdo recuperado como entrada não confiável.</p>
+
+        <h2>4. Como a saída é usada?</h2>
+        <p>Se a saída do modelo é renderizada como HTML, executada como código ou enviada para um shell ou uma consulta SQL, você volta às falhas clássicas de injeção. Codifique e valide essa saída como qualquer entrada de usuário.</p>
+
+        <h2>5. O system prompt é um segredo?</h2>
+        <p>Não deveria ser. Parta do princípio de que ele será extraído. Nunca coloque credenciais nele, nem deixe só ali regras de negócio que precisam ser garantidas.</p>
+
+        <h2>6. Alguém pode estourar a sua conta?</h2>
+        <p>Limite as requisições por usuário, defina um teto de tokens por requisição e crie alertas para gastos fora do normal.</p>
+
+        <h2>7. Você perceberia um ataque?</h2>
+        <p>Registre prompts, chamadas de ferramentas e recusas, com cuidado com a privacidade, para poder investigar abusos.</p>
+
+        <p>Quer uma segunda opinião antes do lançamento? <a href="/pt/servicos/seguranca-ia.html">Conheça a avaliação de segurança de IA</a>.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
+        <nav aria-label="Footer">
+          <a href="/pt/#servicos">Serviços</a>
+          <a href="/pt/sast/">Plataforma</a>
+          <a href="/pt/bounty/">Bug Bounty</a>
+          <a href="/pt/artigos/">Artigos</a>
+          <a href="/pt/cv/">CV</a>
+          <a href="mailto:contact@honorato-cyber.com.br">E-mail</a>
+          <a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+          <a href="/insights/owasp-llm-top-10-checklist.html">English</a>
+        </nav>
+      </div>
+      <p class="footer-note">© 2026 Honorato Cyber · Consultoria remota para Brasil e exterior · <a href="/.well-known/security.txt">security.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>
