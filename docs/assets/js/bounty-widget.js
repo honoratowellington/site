@@ -1,6 +1,6 @@
 // Bug Bounty live widget. Reads aggregated numbers from the public endpoint
 // named in data-src and fills the static markup. No innerHTML, no eval, no
-// third parties: it only sets textContent and SVG attributes, so it runs under
+// third parties: it only sets textContent, hidden and SVG attributes, so it runs under
 // a CSP of script-src 'self' and connect-src <API origin>.
 (function () {
   "use strict";
@@ -129,6 +129,12 @@
     set("m-off", nf.format(Math.max(total - enabled, 0)));
   }
 
+  // Result cards start hidden in the markup and show once there is a result.
+  function showIf(key, value) {
+    var c = el(key);
+    if (c) c.hidden = !(value > 0);
+  }
+
   function render(d) {
     var p = d.programs || {}, r = d.runs || {}, f = d.findings || {}, rep = d.reports || {}, h = d.health || {};
     var pct = int(p.enabled) ? Math.min(1, int(p.covered_24h) / int(p.enabled)) : 0;
@@ -150,6 +156,8 @@
     set("submitted", nf.format(int(rep.submitted)));
     set("duplicate", nf.format(int(rep.duplicate)));
     set("bounty", usd.format(int(rep.bounty_usd)));
+    showIf("card-accepted", int(rep.accepted));
+    showIf("card-bounty", int(rep.bounty_usd));
     set("services", nf.format(int(h.services_up)) + "/" + nf.format(int(h.services_total)));
     spark(d.history_14d);
   }

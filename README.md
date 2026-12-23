@@ -23,7 +23,7 @@ Plain HTML and CSS in `docs/`, with no build step and no third-party requests (f
 ## Security posture
 
 - No backend, no admin panel, no login, no forms, no cookies: nothing to brute-force or inject.
-- No JavaScript except `assets/js/bounty-widget.js` on the two `/bounty/` pages, which only sets `textContent` and SVG attributes. A strict Content-Security-Policy (meta tag) blocks inline scripts, frames, external connections and form submissions: `default-src 'none'`, `script-src 'none'` (`'self'` on the bounty pages), `connect-src 'none'` (only the bounty API origin on the bounty pages), `base-uri 'none'`, `form-action 'none'`, `upgrade-insecure-requests`.
+- No JavaScript except `assets/js/bounty-widget.js` on the two `/bounty/` pages, which only sets `textContent`, `hidden` and SVG attributes. The accepted reports and bounties cards stay hidden while their value is zero. A strict Content-Security-Policy (meta tag) blocks inline scripts, frames, external connections and form submissions: `default-src 'none'`, `script-src 'none'` (`'self'` on the bounty pages), `connect-src 'none'` (only the bounty API origin on the bounty pages), `base-uri 'none'`, `form-action 'none'`, `upgrade-insecure-requests`.
 - No external resources: fonts (Inter, JetBrains Mono, SIL OFL) and icons are local, so no third party sees visitors.
 - External links use `rel="noopener noreferrer"`.
 - `robots.txt` lists no private paths (it would only advertise them), and every unknown path such as `/admin` returns the 404 page.

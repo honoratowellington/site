@@ -43,7 +43,9 @@ main > .console + section { border-top: 0; }
 .cx-meta { font-size: .84rem; color: var(--cx-muted); }
 .cx-meta b, .cx-meta span[data-bb] { color: var(--cx-ink); }
 
-.cx-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: .75rem; margin-bottom: .75rem; }
+/* Flex, so each row fills whether 3, 4 or 5 cards are showing. */
+.cx-kpis { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: .75rem; }
+.cx-kpis > * { flex: 1 1 0; }
 .cx-progress { display: block; width: 100%; height: 4px; margin-top: .9rem; }
 .cx-progress .track, .cx-sevbar .track, .cx-ring .track { fill: var(--cx-line); }
 .cx-progress .fill { fill: var(--cx-lime); }
@@ -103,20 +105,14 @@ main > .console + section { border-top: 0; }
 .console[data-state="offline"] .cx-kpis, .console[data-state="offline"] .cx-row { opacity: .75; }
 
 @media (max-width: 1100px) {
-  .cx-kpis { grid-template-columns: repeat(3, 1fr); }
+  .cx-kpis > * { flex-basis: 30%; }
 }
 @media (max-width: 860px) {
   .cx-row, .cx-row + .cx-row { grid-template-columns: 1fr; }
-  .cx-kpis { grid-template-columns: repeat(2, 1fr); }
+  .cx-kpis > * { flex-basis: 40%; }
 }
 @media (max-width: 420px) {
   .cx-card { padding: 1rem; }
   .cx-head { margin-bottom: 1.2rem; }
   .cx-rot-body { justify-content: center; }
-}
-@media (max-width: 1100px) and (min-width: 861px) {
-  .cx-kpis > :nth-child(4), .cx-kpis > :nth-child(5) { grid-column: span 1; }
-}
-@media (max-width: 860px) {
-  .cx-kpis > :last-child { grid-column: span 2; }
 }
