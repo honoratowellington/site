@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1b1d21" media="(prefers-color-scheme: dark)">
   <title>Planos · AppSec Control Plane · Honorato Cyber</title>
   <meta name="description" content="Planos do AppSec Control Plane: POC gratuita, Starter, Pro, Enterprise e AppSec gerenciado, em reais com nota fiscal.">
   <link rel="canonical" href="https://honorato-cyber.com.br/pt/sast/planos.html">
@@ -19,46 +19,53 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Pular para o conteúdo</a>
-  <header class="site-header">
-    <nav class="container nav" aria-label="Principal">
-      <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
-      <ul class="nav-links">
-        <li><a href="/pt/#servicos">Serviços</a></li>
-        <li><a href="/pt/#como-trabalho">Como trabalho</a></li>
-        <li><a href="/pt/sast/" aria-current="page">Plataforma</a></li>
-        <li><a href="/pt/artigos/">Artigos</a></li>
-        <li><a href="/pt/cv/">CV</a></li>
-        <li><a class="lang" href="/sast/pricing.html" hreflang="en" lang="en">EN</a></li>
-      </ul>
-      <a class="btn btn-primary btn-sm" href="/pt/#contato">Agendar conversa</a>
-      <details class="nav-menu">
-        <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-        <ul>
-          <li><a href="/pt/#servicos">Serviços</a></li>
-          <li><a href="/pt/#como-trabalho">Como trabalho</a></li>
-          <li><a href="/pt/sast/" aria-current="page">Plataforma</a></li>
-          <li><a href="/pt/artigos/">Artigos</a></li>
-          <li><a href="/pt/cv/">CV</a></li>
-          <li><a href="/pt/#contato">Agendar conversa</a></li>
-          <li><a href="/sast/pricing.html" hreflang="en" lang="en">English</a></li>
-        </ul>
-      </details>
-    </nav>
-  </header>
-
+  <div class="topbar">
+    <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> Cyber</span></a>
+    <a class="icon-btn" href="#menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+  </div>
+  <div class="shell">
+    <header class="side" id="menu">
+      <div class="side-in">
+      <div class="side-head">
+        <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> Cyber</span></a>
+        <a class="icon-btn side-close" href="#closed" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+      </div>
+      <nav aria-label="Principal">
+        <div>
+          <b>Consultoria</b>
+          <a href="/pt/">Visão geral</a>
+          <a href="/pt/#servicos">Serviços</a>
+          <a href="/pt/#como-trabalho">Como trabalho</a>
+          <a href="/pt/#para-quem">Para quem é</a>
+        </div>
+        <div>
+          <b>Produto</b>
+          <a href="/pt/sast/" aria-current="true">Plataforma</a>
+          <a href="/pt/bounty/">Bug Bounty</a>
+        </div>
+        <div>
+          <b>Conteúdo</b>
+          <a href="/pt/artigos/">Artigos</a>
+          <a href="/pt/cv/">CV</a>
+          <a href="/sast/pricing.html" hreflang="en" lang="en">English</a>
+        </div>
+      </nav>
+      <a class="btn btn-primary" href="/pt/#contato">Agendar conversa</a>
+      </div>
+    </header>
+    <div class="page">
   <main id="main">
     <section class="hero">
       <div class="container">
-        <p class="eyebrow">Plataforma · Planos</p>
-        <h1>Planos simples, <span class="grad-text">em reais.</span></h1>
+        <h1>Planos simples, em reais.</h1>
         <p class="lead">Você paga por desenvolvedor ativo, com nota fiscal, Pix ou boleto. Sem dólar, sem IOF e sem surpresa na fatura.</p>
       </div>
     </section>
-    <section class="tight">
+    <section class="bare">
       <div class="container">
         <div class="grid grid-4">
           <article class="card plan"><p class="tag">POC</p><p class="price">Grátis<small></small></p><p class="plan-sub">2 semanas para testar com o seu código.</p><ul><li>Todos os recursos liberados</li><li>1 repositório analisado</li><li>Acompanhamento de um especialista</li><li>Sem cartão e sem compromisso</li></ul><a class="btn" href="mailto:contact@honorato-cyber.com.br?subject=POC%20AppSec%20Control%20Plane">Pedir uma POC</a></article>
@@ -69,9 +76,9 @@
         <p class="fine">Dev ativo é quem fez commit nos últimos 90 dias. 15% de desconto no plano anual pago à vista. Preço de lançamento travado por 12 meses para os 5 primeiros clientes.</p>
       </div>
     </section>
-    <section>
+    <section class="bare">
       <div class="container">
-        <div class="section-head"><p class="eyebrow">AppSec gerenciado</p><h2>A plataforma e um especialista, por um valor fixo</h2><p>Para quem não tem time de AppSec. Eu opero a plataforma com você: triagem, priorização, apoio às correções e relatório para a diretoria.</p></div>
+        <div class="section-head"><h2>A plataforma e um especialista, por um valor fixo</h2><p>Para quem não tem time de AppSec. Eu opero a plataforma com você: triagem, priorização, apoio às correções e relatório para a diretoria.</p></div>
         <div class="grid">
           <article class="card plan"><p class="tag">Essencial</p><p class="price">R$ 2.900<small>/mês</small></p><p class="plan-sub">Até 30 devs.</p><ul><li>Plataforma inclusa</li><li>8 horas de consultoria por mês</li><li>Relatório mensal de riscos</li></ul><a class="btn" href="mailto:contact@honorato-cyber.com.br?subject=AppSec%20gerenciado%20Essencial">Quero o Essencial</a></article>
           <article class="card plan"><p class="tag">Avançado</p><p class="price">R$ 5.900<small>/mês</small></p><p class="plan-sub">Até 80 devs.</p><ul><li>Plataforma inclusa</li><li>20 horas de consultoria por mês</li><li>Relatório mensal de riscos</li><li>Revisão trimestral com a diretoria</li></ul><a class="btn" href="mailto:contact@honorato-cyber.com.br?subject=AppSec%20gerenciado%20Avan%C3%A7ado">Quero o Avançado</a></article>
@@ -81,7 +88,6 @@
     </section>
     <section>
       <div class="container prose">
-        <p class="eyebrow">Perguntas</p>
         <h2>Perguntas frequentes</h2>
         <h3>A plataforma substitui o Semgrep, o Snyk ou o GitHub?</h3>
         <p>Não. Ela organiza o que os scanners encontram. Você pode usar os scanners open source do nosso workflow ou importar o SARIF das ferramentas que já usa.</p>
@@ -93,10 +99,10 @@
         <p>Em reais, com nota fiscal, por Pix ou boleto. Mensal ou anual, com 15% de desconto no anual à vista.</p>
       </div>
     </section>
-    <section id="contato">
+    <section class="bare" id="contato">
       <div class="container">
         <div class="cta-box">
-          <div><p class="eyebrow">Dúvidas</p><h2>Não sabe qual plano escolher?</h2><p class="lead">Comece pela POC gratuita. No fim dela, a gente decide juntos o que faz sentido.</p></div>
+          <div><h2>Não sabe qual plano escolher?</h2><p class="lead">Comece pela POC gratuita. No fim dela, a gente decide juntos o que faz sentido.</p></div>
           <div class="cta">
             <a class="btn btn-primary" href="mailto:contact@honorato-cyber.com.br?subject=POC%20AppSec%20Control%20Plane">Pedir uma POC</a>
             <a class="btn" href="/pt/sast/">Conhecer a plataforma</a>
@@ -105,23 +111,12 @@
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
-        <nav aria-label="Footer">
-          <a href="/pt/#servicos">Serviços</a>
-          <a href="/pt/sast/">Plataforma</a>
-          <a href="/pt/bounty/">Bug Bounty</a>
-          <a href="/pt/artigos/">Artigos</a>
-          <a href="/pt/cv/">CV</a>
-          <a href="mailto:contact@honorato-cyber.com.br">E-mail</a>
-          <a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-        </nav>
-      </div>
-      <p class="footer-note">© 2026 Honorato Cyber · Consultoria remota para Brasil e exterior · <a href="/.well-known/security.txt">security.txt</a></p>
+      <footer class="site-footer">
+        <a class="brand" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> Cyber</span></a>
+        <p>© 2026 Honorato Cyber. Consultoria remota para Brasil e exterior.</p>
+        <nav aria-label="Rodapé"><a href="mailto:contact@honorato-cyber.com.br">E-mail</a><a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a><a href="/.well-known/security.txt">security.txt</a></nav>
+      </footer>
     </div>
-  </footer>
+  </div>
 </body>
 </html>

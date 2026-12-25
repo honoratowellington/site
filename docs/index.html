@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1b1d21" media="(prefers-color-scheme: dark)">
   <title>Honorato Cyber · AppSec, Pentest &amp; AI Security Consulting</title>
   <meta name="description" content="Hands-on application security, penetration testing and AI/LLM security consulting for teams worldwide. 7+ years securing fintechs and enterprises.">
   <link rel="canonical" href="https://honorato-cyber.com.br/">
@@ -19,243 +19,167 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css">
-  </head>
+  <link rel="stylesheet" href="/assets/css/style.css?v=2">
+</head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="container nav" aria-label="Main">
-      <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
-      <ul class="nav-links">
-        <li><a href="/#services">Services</a></li>
-        <li><a href="/#approach">How I work</a></li>
-        <li><a href="/sast/">Platform</a></li>
-        <li><a href="/bounty/">Bug Bounty</a></li>
-        <li><a href="/insights/">Insights</a></li>
-        <li><a href="/cv/">CV</a></li>
-        <li><a class="lang" href="/pt/" hreflang="pt-BR" lang="pt-BR">PT</a></li>
-      </ul>
-      <a class="btn btn-primary btn-sm" href="/#contact">Book a call</a>
-      <details class="nav-menu">
-        <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-        <ul>
-        <li><a href="/#services">Services</a></li>
-        <li><a href="/#approach">How I work</a></li>
-        <li><a href="/sast/">Platform</a></li>
-        <li><a href="/bounty/">Bug Bounty</a></li>
-        <li><a href="/insights/">Insights</a></li>
-        <li><a href="/cv/">CV</a></li>
-          <li><a href="/#contact">Book a call</a></li>
-          <li><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
-        </ul>
-      </details>
-    </nav>
-  </header>
-
+  <div class="topbar">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> Cyber</span></a>
+    <a class="icon-btn" href="#menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+  </div>
+  <div class="shell">
+    <header class="side" id="menu">
+      <div class="side-in">
+      <div class="side-head">
+        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> Cyber</span></a>
+        <a class="icon-btn side-close" href="#closed" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+      </div>
+      <nav aria-label="Main">
+        <div>
+          <b>Consulting</b>
+          <a href="/" aria-current="page">Overview</a>
+          <a href="/#services">Services</a>
+          <a href="/#approach">How I work</a>
+          <a href="/#fit">Who it's for</a>
+        </div>
+        <div>
+          <b>Product</b>
+          <a href="/sast/">Platform</a>
+          <a href="/bounty/">Bug Bounty</a>
+        </div>
+        <div>
+          <b>Content</b>
+          <a href="/insights/">Insights</a>
+          <a href="/cv/">CV</a>
+          <a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a>
+        </div>
+      </nav>
+      <a class="btn btn-primary" href="/#contact">Book a call</a>
+      </div>
+    </header>
+    <div class="page">
   <main id="main">
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="hero-split">
+        <h1>Find the vulnerabilities before attackers do.</h1>
         <div>
-          <p class="status"><i></i>Available for new engagements</p>
-          <h1>Find the vulnerabilities <span class="grad-text">before attackers do.</span></h1>
           <p class="lead">Hands-on application security, penetration testing and AI security for teams shipping software and LLM products. Senior expertise, straight from the person doing the work.</p>
           <div class="cta">
             <a class="btn btn-primary" href="#contact">Book a scoping call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn" href="#services">Explore services</a>
           </div>
-          <div class="trusted">
-            <p>Experience securing</p>
-            <ul><li>Deloitte</li><li>PagBank</li><li>Genial Investimentos</li><li>BYX</li></ul>
-          </div>
-        </div>
-        <div class="terminal" aria-hidden="true">
-            <div class="terminal-bar"><span></span><span></span><span></span><em>engagement.log</em></div>
-<pre><span class="t-p">$</span> scope --target app.client.io --mode grey-box
-<span class="t-c"># recon</span>
-<span class="t-in">[*]</span> 148 endpoints mapped · 3 roles · 1 LLM agent
-<span class="t-c"># findings</span>
-<span class="t-cr">[CRIT]</span> Indirect prompt injection → send_email tool
-<span class="t-cr">[HIGH]</span> IDOR on /api/v2/invoices/{id}
-<span class="t-hi">[MED ]</span> JWT accepted after logout
-<span class="t-c"># delivery</span>
-<span class="t-ok">[ ✓ ]</span> Report + PoCs delivered · retest booked
-<span class="t-p">$</span> <span class="cursor"></span></pre>
-          </div>
-      </div>
-    </section>
-
-    <div class="container">
-      <div class="stats">
-        <div><strong class="grad-text">7+</strong><span>years in offensive &amp; application security</span></div>
-        <div><strong class="grad-text">Fintech</strong><span>banks, brokers and payment platforms</span></div>
-        <div><strong class="grad-text">CEH</strong><span>plus Web-RTA and Purple Team certified</span></div>
-        <div><strong class="grad-text">2×</strong><span>CTF championship awards</span></div>
-      </div>
-    </div>
-
-    <section id="services">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Services</p>
-          <h2>Three ways I make your product harder to break</h2>
-          <p>No account managers and no hand-offs to juniors. Every engagement is scoped, tested and reported by a senior specialist.</p>
-        </div>
-        <div class="grid">
-          <article class="card">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
-            <p class="tag">Application Security</p>
-            <h3>Secure code &amp; DevSecOps</h3>
-            <p>Find design flaws early and build security into the way your team ships.</p>
-            <ul>
-              <li>Threat modeling and architecture review</li>
-              <li>Secure code review, SAST / SCA triage</li>
-              <li>Security gates in CI/CD pipelines</li>
-              <li>Security Champions program setup</li>
-            </ul>
-          </article>
-          <article class="card">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></div>
-            <p class="tag">Penetration Testing</p>
-            <h3>Web, mobile, API &amp; cloud</h3>
-            <p>Manual, OWASP-aligned testing with proof of concept and clear fixes.</p>
-            <ul>
-              <li>Web apps and REST / GraphQL APIs</li>
-              <li>iOS and Android applications</li>
-              <li>AuthN, AuthZ and business logic</li>
-              <li>AWS, Kubernetes and containers</li>
-            </ul>
-          </article>
-          <article class="card card-featured">
-            <span class="pill">New</span>
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9.5 9.5h5v5h-5zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
-            <p class="tag">AI Security</p>
-            <h3>LLM &amp; AI agent red teaming</h3>
-            <p>Adversarial testing for chatbots, RAG pipelines, copilots and agents.</p>
-            <ul>
-              <li>Prompt injection &amp; jailbreaks</li>
-              <li>Data leakage through RAG and memory</li>
-              <li>Tool, plugin &amp; MCP abuse</li>
-              <li>Mapped to OWASP Top 10 for LLM</li>
-            </ul>
-            <a class="more" href="/services/ai-security.html">How the assessment works →</a>
-          </article>
         </div>
       </div>
     </section>
+    <p class="note">Available for new engagements. 30-minute scoping call, fixed quote in 48 hours.</p>
 
-    <section id="platform">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Platform</p>
-          <h2>AppSec Control Plane</h2>
-          <p>My own platform to keep vulnerabilities under control: inventory, policies, triage and audit trail, with scanners running in your CI.</p>
-        </div>
-        <a class="post-link" href="/sast/">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <div><h3>Your vulnerabilities, under control</h3><p>Free two-week trial on one repository. Plans from R$ 49 per developer.</p></div>
-          <span class="arrow">→</span>
-        </a>
+    <section class="svc" id="services">
+      <div class="section-head"><h2>Three ways I make your product harder to break</h2><p>No account managers and no hand-offs to juniors. Every engagement is scoped, tested and reported by a senior specialist.</p></div>
+      <fieldset class="tabs">
+        <legend>Show</legend>
+        <label><input type="radio" name="service" id="f-all" autocomplete="off" checked>All</label>
+        <label><input type="radio" name="service" id="f-appsec" autocomplete="off">Application Security</label>
+        <label><input type="radio" name="service" id="f-pentest" autocomplete="off">Penetration Testing</label>
+        <label><input type="radio" name="service" id="f-ai" autocomplete="off">AI Security</label>
+      </fieldset>
+      <table>
+        <thead><tr><th scope="col">Area</th><th scope="col">Service</th><th scope="col">What it covers</th></tr></thead>
+        <tbody>
+              <tr data-k="appsec">
+                <td><span class="tag">Application Security</span></td>
+                <td><h3>Secure code &amp; DevSecOps</h3><p>Find design flaws early and build security into the way your team ships.</p></td>
+                <td><ul><li>Threat modeling and architecture review</li><li>Secure code review, SAST / SCA triage</li><li>Security gates in CI/CD pipelines</li><li>Security Champions program setup</li></ul></td>
+              </tr>
+              <tr data-k="pentest">
+                <td><span class="tag">Penetration Testing</span></td>
+                <td><h3>Web, mobile, API &amp; cloud</h3><p>Manual, OWASP-aligned testing with proof of concept and clear fixes.</p></td>
+                <td><ul><li>Web apps and REST / GraphQL APIs</li><li>iOS and Android applications</li><li>AuthN, AuthZ and business logic</li><li>AWS, Kubernetes and containers</li></ul></td>
+              </tr>
+              <tr data-k="ai">
+                <td><span class="tag">AI Security</span></td>
+                <td><h3>LLM &amp; AI agent red teaming</h3><p>Adversarial testing for chatbots, RAG pipelines, copilots and agents.</p><a href="/services/ai-security.html">How the assessment works</a></td>
+                <td><ul><li>Prompt injection &amp; jailbreaks</li><li>Data leakage through RAG and memory</li><li>Tool, plugin &amp; MCP abuse</li><li>Mapped to OWASP Top 10 for LLM</li></ul></td>
+              </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="duo" id="platform">
+      <div class="duo-text">
+        <h2>AppSec Control Plane</h2>
+        <div><p>My own platform to keep vulnerabilities under control: inventory, policies, triage and audit trail, with scanners running in your CI.</p><p>Free two-week trial on one repository. Plans from R$ 49 per developer.</p><a class="btn" href="/sast/">Explore the platform <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
+      <figure class="panel">
+        <div class="panel-top"><strong>Vulnerabilities</strong><ul class="counts"><li><b>0</b> critical</li><li><b>4</b> high</li><li><b>1</b> medium</li><li><b>0</b> low</li></ul></div>
+        <table>
+          <thead><tr><th scope="col">Severity</th><th scope="col">Vulnerability</th><th scope="col">Type</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+              <tr><td><span class="sev">High</span></td><td><strong>pypa/setuptools: Remote code execution via download functions</strong><span><code>requirements.txt:1</code> · loja-web · trivy</span></td><td>Dependency</td><td>Open</td></tr>
+              <tr><td><span class="sev">High</span></td><td><strong>Image user should not be 'root'</strong><span><code>Dockerfile:1</code> · loja-web · trivy</span></td><td>IaC</td><td>Open</td></tr>
+              <tr><td><span class="sev">High</span></td><td><strong>Detected a Generic API Key</strong><span><code>config/settings.py:12</code> · loja-web · gitleaks</span></td><td>Secret</td><td>Open</td></tr>
+              <tr><td><span class="sev">High</span></td><td><strong>Data from the request reaches a raw SQL query</strong><span><code>app/orders/views.py:42</code> · loja-web · semgrep</span></td><td>Code (SAST)</td><td>Open</td></tr>
+              <tr><td><span class="sev sev-md">Medium</span></td><td><strong>User controlled data in innerHTML</strong><span><code>web/src/search.js:17</code> · loja-web · semgrep</span></td><td>Code (SAST)</td><td>Open</td></tr>
+          </tbody>
+        </table>
+        <figcaption>AppSec Control Plane with demo data.</figcaption>
+      </figure>
     </section>
 
     <section id="approach">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">How I work</p>
-          <h2>Simple process. Fixed scope. No surprises.</h2>
-          <p>Async-friendly across time zones, with clear deliverables at every step.</p>
-        </div>
-        <ol class="steps">
+      <div class="section-head"><h2>Simple process. Fixed scope. No surprises.</h2><p>Async-friendly across time zones, with clear deliverables at every step.</p></div>
+      <ol class="steps">
           <li><strong>Scoping call</strong>30 minutes on your stack, risks and deadlines.</li>
           <li><strong>Proposal</strong>Written scope, timeline and fixed quote in 48 hours.</li>
           <li><strong>Testing</strong>Hands-on work. Critical issues reported immediately.</li>
           <li><strong>Report &amp; debrief</strong>Executive summary, PoCs and a walkthrough call.</li>
           <li><strong>Free retest</strong>Verification that your fixes actually work.</li>
-        </ol>
-      </div>
+      </ol>
     </section>
 
-    <section id="fit">
-      <div class="container grid-2">
-        <div>
-          <p class="eyebrow">Who it's for</p>
-          <h2>Built for teams that ship fast</h2>
-          <p class="lead">Whether you need a pentest report for a customer this month or a long-term partner to mature your AppSec program, the work is tailored to where you are.</p>
-        </div>
+    <div class="pair">
+      <section class="box" id="fit">
+        <h2>Built for teams that ship fast</h2>
+        <p>Whether you need a pentest report for a customer this month or a long-term partner to mature your AppSec program, the work is tailored to where you are.</p>
         <ul class="checks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Startups and SaaS preparing for SOC 2, ISO 27001 or an enterprise security review</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Product teams launching LLM features, copilots or AI agents</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fintechs and regulated companies that need offensive testing</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Security teams that need senior capacity for a project</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Agencies and software houses looking for a pentest partner</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Startups and SaaS preparing for SOC 2, ISO 27001 or an enterprise security review</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Product teams launching LLM features, copilots or AI agents</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fintechs and regulated companies that need offensive testing</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Security teams that need senior capacity for a project</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Agencies and software houses looking for a pentest partner</span></li>
         </ul>
-      </div>
-    </section>
-
-    <section id="credentials">
-      <div class="container grid-2">
-        <div>
-          <p class="eyebrow">Credentials</p>
-          <h2>Certified, and still learning</h2>
-          <p class="lead">MBA in Cyber Security from FIAP and an MSc in Computer Science in progress at UNESP.</p>
-        </div>
-        <ul class="badges">
-          <li class="hl">CEH</li><li class="hl">Web-RTA</li><li class="hl">Purple Team Fundamentals</li>
-          <li>OWASP ASVS</li><li>OWASP Top 10 for LLM</li><li>MITRE ATLAS</li>
-          <li>Burp Suite</li><li>Python</li><li>Bash</li><li>SAST · DAST · SCA</li><li>AWS</li><li>Kubernetes</li>
-          <li>English · advanced</li><li>Portuguese · native</li>
-        </ul>
-      </div>
-    </section>
+      </section>
+      <section class="box" id="credentials">
+        <h2>Certified, and still learning</h2>
+        <dl class="facts">
+          <div><dt>More than 7 years</dt><dd>in offensive and application security, with experience at Deloitte, PagBank, Genial Investimentos and BYX.</dd></div>
+          <div><dt>CEH, Web-RTA and Purple Team Fundamentals</dt><dd>plus two CTF championship awards.</dd></div>
+          <div><dt>Education</dt><dd>MBA in Cyber Security from FIAP and an MSc in Computer Science in progress at UNESP.</dd></div>
+        </dl>
+        <ul class="badges"><li>OWASP ASVS</li><li>OWASP Top 10 for LLM</li><li>MITRE ATLAS</li><li>Burp Suite</li><li>Python</li><li>Bash</li><li>SAST · DAST · SCA</li><li>AWS</li><li>Kubernetes</li><li>English · advanced</li><li>Portuguese · native</li></ul>
+      </section>
+    </div>
 
     <section id="insights">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Insights</p>
-          <h2>Latest from the blog</h2>
-        </div>
-        <a class="post-link" href="/insights/owasp-llm-top-10-checklist.html">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9.5 9.5h5v5h-5zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
-          <div><h3>A practical checklist before shipping your first LLM feature</h3><p>Seven security questions to answer before your chatbot or agent goes live.</p></div>
-          <span class="arrow">→</span>
-        </a>
-      </div>
+      <h2>Latest from the blog</h2>
+      <a class="post" href="/insights/owasp-llm-top-10-checklist.html"><h3>A practical checklist before shipping your first LLM feature</h3><p>Seven security questions to answer before your chatbot or agent goes live.</p></a>
     </section>
 
-    <section id="contact">
-      <div class="container">
-        <div class="cta-box">
-          <div>
-            <p class="eyebrow">Contact</p>
-            <h2>Let's secure what you're building.</h2>
-            <p class="lead">Tell me about your product and timeline. I reply within one business day.</p>
-          </div>
-          <div class="cta">
-            <a class="btn btn-primary" href="mailto:contact@honorato-cyber.com.br?subject=Security%20consulting%20inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> contact@honorato-cyber.com.br</a>
-            <a class="btn" href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-          </div>
+    <section class="bare" id="contact">
+      <div class="cta-box">
+        <div><h2>Let's secure what you're building.</h2><p class="lead">Tell me about your product and timeline. I reply within one business day.</p></div>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:contact@honorato-cyber.com.br?subject=Security%20consulting%20inquiry">contact@honorato-cyber.com.br</a>
+          <a class="btn" href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
-        <nav aria-label="Footer">
-          <a href="/#services">Services</a>
-          <a href="/sast/">Platform</a>
-          <a href="/bounty/">Bug Bounty</a>
-          <a href="/insights/">Insights</a>
-          <a href="/cv/">CV</a>
-          <a href="mailto:contact@honorato-cyber.com.br">Email</a>
-          <a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-          <a href="/pt/">Português</a>
-        </nav>
-      </div>
-      <p class="footer-note">© 2026 Honorato Cyber · Remote security consulting, worldwide · <a href="/.well-known/security.txt">security.txt</a></p>
+      <footer class="site-footer">
+        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> Cyber</span></a>
+        <p>© 2026 Honorato Cyber. Remote security consulting, worldwide.</p>
+        <nav aria-label="Footer"><a href="mailto:contact@honorato-cyber.com.br">Email</a><a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a><a href="/.well-known/security.txt">security.txt</a></nav>
+      </footer>
     </div>
-  </footer>
+  </div>
 </body>
 </html>

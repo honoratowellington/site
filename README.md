@@ -20,6 +20,10 @@ Plain HTML and CSS in `docs/`, with no build step and no third-party requests (f
 | `docs/.well-known/security.txt` | Vulnerability disclosure contact |
 | `api/` | Cloudflare Worker behind the Bug Bounty live widget (deployed separately, see `api/README.md`) |
 
+## Design
+
+The layout mirrors the AppSec Control Plane app: a side menu, white boxes on a light gray page, and red as the accent. All colors are variables at the top of `docs/assets/css/style.css`, with a dark set for visitors whose system uses a dark theme. Under 1100px the side menu becomes a full-screen menu that opens through the `#menu` link, so it needs no script. Bump the `?v=` on the stylesheet links when the CSS and HTML change together.
+
 ## Security posture
 
 - No backend, no admin panel, no login, no forms, no cookies: nothing to brute-force or inject.

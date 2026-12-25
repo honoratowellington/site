@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1b1d21" media="(prefers-color-scheme: dark)">
   <title>CV · Wellington Honorato, Application Security Engineer</title>
   <meta name="description" content="Experience, skills and certifications of Wellington Honorato: application security, penetration testing and AI security.">
   <link rel="canonical" href="https://honorato-cyber.com.br/cv/">
@@ -19,44 +19,49 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="container nav" aria-label="Main">
-      <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
-      <ul class="nav-links">
-        <li><a href="/#services">Services</a></li>
-        <li><a href="/#approach">How I work</a></li>
-        <li><a href="/sast/">Platform</a></li>
-        <li><a href="/bounty/">Bug Bounty</a></li>
-        <li><a href="/insights/">Insights</a></li>
-        <li><a href="/cv/" aria-current="page">CV</a></li>
-        <li><a class="lang" href="/pt/cv/" hreflang="pt-BR" lang="pt-BR">PT</a></li>
-      </ul>
-      <a class="btn btn-primary btn-sm" href="/#contact">Book a call</a>
-      <details class="nav-menu">
-        <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-        <ul>
-        <li><a href="/#services">Services</a></li>
-        <li><a href="/#approach">How I work</a></li>
-        <li><a href="/sast/">Platform</a></li>
-        <li><a href="/bounty/">Bug Bounty</a></li>
-        <li><a href="/insights/">Insights</a></li>
-        <li><a href="/cv/" aria-current="page">CV</a></li>
-          <li><a href="/#contact">Book a call</a></li>
-          <li><a href="/pt/cv/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
-        </ul>
-      </details>
-    </nav>
-  </header>
-
+  <div class="topbar">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> Cyber</span></a>
+    <a class="icon-btn" href="#menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+  </div>
+  <div class="shell">
+    <header class="side" id="menu">
+      <div class="side-in">
+      <div class="side-head">
+        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> Cyber</span></a>
+        <a class="icon-btn side-close" href="#closed" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+      </div>
+      <nav aria-label="Main">
+        <div>
+          <b>Consulting</b>
+          <a href="/">Overview</a>
+          <a href="/#services">Services</a>
+          <a href="/#approach">How I work</a>
+          <a href="/#fit">Who it's for</a>
+        </div>
+        <div>
+          <b>Product</b>
+          <a href="/sast/">Platform</a>
+          <a href="/bounty/">Bug Bounty</a>
+        </div>
+        <div>
+          <b>Content</b>
+          <a href="/insights/">Insights</a>
+          <a href="/cv/" aria-current="page">CV</a>
+          <a href="/pt/cv/" hreflang="pt-BR" lang="pt-BR">Português</a>
+        </div>
+      </nav>
+      <a class="btn btn-primary" href="/#contact">Book a call</a>
+      </div>
+    </header>
+    <div class="page">
   <main id="main">
-    <section class="page-head">
+    <section class="reading">
       <div class="container prose">
-        <p class="eyebrow">Curriculum vitae</p>
-        <h1><span class="grad-text">Wellington</span> Honorato</h1>
+        <h1>Wellington Honorato</h1>
         <p class="lead">Senior Application Security Engineer · AppSec &amp; DevSecOps · Offensive Security · API &amp; Cloud Security · CEH · Web-RTA</p>
         <p class="meta">Remote · Brazil (UTC−3) · <a href="mailto:contact@honorato-cyber.com.br">contact@honorato-cyber.com.br</a> · <a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
 
@@ -147,24 +152,12 @@
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> <em>Cyber</em></span></a>
-        <nav aria-label="Footer">
-          <a href="/#services">Services</a>
-          <a href="/sast/">Platform</a>
-          <a href="/bounty/">Bug Bounty</a>
-          <a href="/insights/">Insights</a>
-          <a href="/cv/">CV</a>
-          <a href="mailto:contact@honorato-cyber.com.br">Email</a>
-          <a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-          <a href="/pt/cv/">Português</a>
-        </nav>
-      </div>
-      <p class="footer-note">© 2026 Honorato Cyber · Remote security consulting, worldwide · <a href="/.well-known/security.txt">security.txt</a></p>
+      <footer class="site-footer">
+        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e10600"/><path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/></svg><span><b>Honorato</b> Cyber</span></a>
+        <p>© 2026 Honorato Cyber. Remote security consulting, worldwide.</p>
+        <nav aria-label="Footer"><a href="mailto:contact@honorato-cyber.com.br">Email</a><a href="https://www.linkedin.com/in/wellington-honorato" rel="noopener noreferrer" target="_blank">LinkedIn</a><a href="/.well-known/security.txt">security.txt</a></nav>
+      </footer>
     </div>
-  </footer>
+  </div>
 </body>
 </html>
